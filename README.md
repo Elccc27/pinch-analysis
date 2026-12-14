@@ -5,7 +5,6 @@ For my capstone, my team designed a 40,000 MT/yr isopropanol plant. As designed,
 ## Files
 
 - `pinch_analysis.xlsx`: Inputs (stream table and checks), Calculations (problem tables for delta-Tmin = 5, 10, 15, 20 C, plus composite curve data), Results (targets, savings, network, chart), Worked example
-- `validate_pinch.py`: a Python script I use to recompute the results and compare them with the workbook. 236 checks pass.
 
 ## Where my numbers come from
 
