@@ -1,19 +1,7 @@
-"""Independent Python cross-check of pinch_analysis.xlsx.
-
-Reads the inputs straight from the workbook's Inputs sheet, recomputes the
-full pinch analysis from first principles in Python (problem-table algorithm,
-composite curves, network matches, savings), recalculates the workbook with
-LibreOffice, and compares every key value:
-  (a) each Excel value against the Python reference (tolerance 2% relative,
-      1.5 C absolute on pinch temperatures);
-  (b) each Excel PASS/FAIL/FLAG verdict against the Python verdict;
-  (c) the Results sheet headline values and the network matches.
-Report source: CENG 124B final report, Group B07, SPR 2026 — Tables 1-4
-(stream tables, pp.10-11), Table 5 (Unit Operations Summary, p.12),
-PFD Figure 1 (p.7). Property sources are listed in the README.
-
-Usage:  python3 validate_pinch.py [path/to/pinch_analysis.xlsx]
-"""
+# Check my pinch workbook.
+# I redo the problem table in Python, recalculate the workbook
+# with LibreOffice, and compare targets, savings, and network matches.
+# Stream data is from my capstone report. Usage: python3 validate_pinch.py
 import os
 import subprocess
 import sys
@@ -24,7 +12,7 @@ import openpyxl
 HERE = os.path.dirname(os.path.abspath(__file__))
 XLSX = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "pinch_analysis.xlsx")
 
-# ------------------------------------------------------------------ inputs
+# inputs
 wb_in = openpyxl.load_workbook(XLSX, data_only=False)
 inp = wb_in["Inputs"]
 HOURS = inp["D4"].value
@@ -61,10 +49,8 @@ for s in streams:
     else:
         s["duty"] = s["CP"] * abs(s["Ts"] - s["Tt"])
 by_id["H3"]["duty"] = REACT_T5 + by_id["C4"]["duty"]
-# C1's duty is read from the typed iso. input (J18), like every other
-# isothermal stream: the unified energy-balance value 18,233 kW (Ella,
-# 2026-12-02). It is NOT derived from the Table 5 gross here; the Table 5
-# net (gross minus C3) is only the Check 1 reference value below.
+# C1 duty comes from the input cell: my energy-balance value,
+# 18,233 kW. The report table value is only a reference check.
 
 TOT_HOT = sum(s["duty"] for s in streams if s["type"] == "Hot")
 TOT_COLD = sum(s["duty"] for s in streams if s["type"] == "Cold")
@@ -177,7 +163,7 @@ n_below += sum(1 for s in streams if s["inc"] == "Yes" and s["type"] == "Cold"
                and (s["Ts"] + DTMIN / 2) < ps - 1e-9)
 N_MIN = n_above + n_below
 
-# ------------------------------------------- recalculate workbook (LibreOffice)
+# recalculate workbook (LibreOffice)
 tmpdir = tempfile.mkdtemp(prefix="pinch_recalc_")
 profile = os.path.join(tmpdir, "lo_profile")
 cmd = ["soffice", "--headless", "--norestore",
@@ -196,7 +182,7 @@ xc = wb_xl["Calculations"]
 xr = wb_xl["Results"]
 xw = wb_xl["Worked example"]
 
-# ------------------------------------------- compare
+# compare
 passed = failed = 0
 fails = []
 
