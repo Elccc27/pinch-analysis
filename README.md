@@ -81,7 +81,7 @@ My proposed network has five matches. The big one is the scrubber liquid cooler 
 
 A few values in our report do not fully agree with each other. I kept them visible in the workbook instead of hiding them:
 
-1. **LPC reboiler duty.** Our report table says 28,832 kW, but my energy balance from the stream data gives 18,233 kW. The difference is mostly the heat to warm the subcooled feed. I use 18.2 MW as my base case, and the workbook keeps the report basis as an alternative (hot saving 42.8% instead of 41.2%).
+1. **LPC reboiler duty.** Our report table says 28,832 kW, but my energy balance from the stream data gives 18,233 kW. The difference is mostly the heat to warm the subcooled feed. The 4.8 MW in one of our summaries was our midterm number, and I updated it after redoing the balance. I use 18.2 MW as my base case, and the workbook keeps the report basis as an alternative (hot saving 42.8% instead of 41.2%).
 2. **Scrubber outlet at 107.5 C.** This is the one I trust least. The scrubber is fed at about 35 C, and the absorption heat is only about 1,400 kW, but heating that much liquid to 107.5 C needs about 24,400 kW. The outlet should be closer to 39 C. My base case uses 107.5 C because that is what we printed, and I ran an alternative case at 39 C: hot utility target 25.2 MW, hot saving only 15.9%, about 4.8 MW. So my headline 41% saving is only as good as that one temperature, and I say so when I present it.
 3. **Reactor feed at 44.2 C.** The feeds enter at 120, 120, and 47.9 C, so mixing cannot give 44.2 C. I used it as printed. It overstates that duty by about 350 kW, under 2% of the total.
 4. **Mass balance.** Our stream table is out by 5,260.6 MT/yr, under 0.3% of the total. It does not change the conclusions.
